@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Intelligence · Synthetic monthly brief</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1ed;color:#132f2c;font:14px/1.4 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1210px;margin:auto;padding:24px 32px}header,.row,.between,.filters,.logo{display:flex;align-items:center;gap:12px}
+header,.between{justify-content:space-between}header{border-bottom:1px solid #cbd5ce;padding-bottom:14px}
+.logo{font-weight:750;letter-spacing:-.4px;font-size:17px}.tag,small,label,.eyebrow{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.tag{background:#fff3cf;color:#744811;border:1px solid #e7d39a;border-radius:20px;padding:5px 12px}
+h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1.4px}h2{font-size:17px;letter-spacing:-.5px}h3{font-size:18px}
+.sub,label,.muted,footer{color:#526963;font-size:12px}.heading{margin:18px 0}select{display:block;font:600 14px Arial;color:#173830;background:white;border:1px solid #bfcec6;border-radius:9px;padding:9px;min-width:154px;margin-top:4px}
+.grid{display:grid;gap:14px;margin-bottom:14px}.top{grid-template-columns:1fr 1.6fr 1fr}.bottom{grid-template-columns:1fr 1.15fr 1fr}
+section{background:white;border:1px solid #dbe4de;border-radius:16px;padding:19px 21px;min-width:0}
+.hero{background:linear-gradient(125deg,#103533,#11594b);color:white;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:165px;height:165px;border-radius:50%;right:-105px;top:-105px;box-shadow:0 0 0 10px #ffffff12,0 0 0 22px #ffffff12,0 0 0 34px #ffffff12}
+.big{font-size:48px;font-weight:700;letter-spacing:-2px;line-height:1.2}.lime{color:#d9f77d}.hero hr{border:0;border-top:1px solid #ffffff36;margin:14px 0}.hero .sub{color:#d0e4dc}
+.delta{font-size:13px;font-weight:600}.bars{display:flex;align-items:end;gap:5px;height:120px;margin-top:8px}
+.bar{flex:1;min-width:0;text-align:center;font-size:10px;color:#536962}.bar i{display:block;background:#bac1f7;border-radius:5px 5px 0 0;margin:3px 0}.bar.active i{background:#5049c6}.bar.active{color:#433bb8;font-weight:800}
+.vol{font-size:26px;font-weight:750}.dist{display:grid;grid-template-columns:33px 1fr 28px 36px;align-items:center;gap:7px;margin-top:12px;text-align:right;font-size:12px}.track{height:8px;background:#eef1ed;border-radius:8px;overflow:hidden}.fill{height:100%;background:#168170}
+.actions{grid-template-columns:repeat(2,1fr)}.action{background:#fff6e9;border-color:#f0dbbc}.action:nth-child(2){background:#e9edff;border-color:#d2d8f9}.action small{color:#8f4815}.action:nth-child(2) small{color:#4b48a3}.action h3{margin:5px 0}.action p{font-size:13px;margin-top:7px}.action .sub{color:#435853}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:9px}td,th{text-align:right;padding:6px 2px;border-bottom:1px solid #e9eee9}td:first-child,th:first-child{text-align:left}th{font-size:11px;color:#536962}td:first-child{font-weight:600}.activeRow{background:#e7f6ee}
+.good{color:#087461}.bad{color:#a74122}.people{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.person{background:#edf7f1;border-radius:8px;padding:6px 9px;font-size:12px}.person b{display:block}.note{margin-top:10px}
+footer{padding:0 3px}summary{cursor:pointer;font-weight:bold}details p{max-width:85ch;margin-top:8px}
+@media(max-width:960px){main{padding:16px}.top,.bottom{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}.bars{gap:3px}.actions{grid-template-columns:1fr}.filters{width:100%}label{flex:1;min-width:0}select{min-width:0;width:100%}.logo{font-size:14px}.tag{font-size:9px}section{padding:16px}}
+@media print{@page{size:A4 landscape;margin:8mm}body{print-color-adjust:exact}main{width:1180px;padding:0;zoom:.76}.top{grid-template-columns:1fr 1.6fr 1fr}.bottom{grid-template-columns:1fr 1.15fr 1fr}.actions{grid-template-columns:1fr 1fr}.heading{flex-direction:row}.filters{width:auto}details{display:none}}
+</style>
+<main>
+<header><div class="logo"><svg width="32" height="29" viewBox="0 0 32 29" aria-hidden="true"><rect width="32" height="29" rx="8" fill="#103e37"/><path d="M6 20l6-10m1 10l6-10m1 10l6-10" stroke="#d9f77d" stroke-width="3"/></svg>Review Intelligence</div><span class="tag">Synthetic data · Demo</span></header>
+<div class="between heading"><div><h1 id="brand"></h1><p class="sub">Monthly operations brief · Fictional business and staff</p></div>
+<div class="filters"><label>Location<select id="site"></select></label><label>Report month<select id="period"></select></label></div></div>
+<noscript>Open this offline file in a browser with JavaScript enabled to view the report.</noscript>
+<div id="report" aria-live="polite"></div>
+<footer><details><summary>How to read this report</summary><p>Changes compare consecutive calendar months. History includes all available months through your selection. Average ratings weight each rated review equally. Topics match configured phrases and can overlap. Complaints count once per topic per review. Emerging means at least three complaints and a rise of five percentage points in their share of all reviews, with ten reviews in each month. Recurring means at least two complaints in each of three consecutive months. Emerging takes precedence. The two largest flagged topics appear first. Suggestions are trials, not proven causes.</p><p>Recognition requires three distinct reviews with explicit thanks, four or five stars and no matched complaint. Names are fictional, listed alphabetically within location. Confirm context before recognition. Never use these counts for personnel decisions.</p></details></footer>
+</main>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const d=JSON.parse(el("data").textContent);
+const esc=value=>{const node=document.createElement("span");node.textContent=value;return node.innerHTML};
+const fmt=x=>x==null?"—":x.toFixed(2);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const names=d.months.map(m=>new Date(m+"-01T00:00:00Z").toLocaleDateString("en-US",{month:"long",year:"numeric",timeZone:"UTC"}));
+const short=i=>names[i].slice(0,3);
+const change=(a,b,k=0)=>a==null||b==null?"—":Number((a-b).toFixed(k))===0?(0).toFixed(k):((a-b)>0?"+":"")+(a-b).toFixed(k);
+el("brand").textContent=d.brand;
+for(const [id,options] of [["site",d.sites],["period",names]]){
+ options.forEach((name,i)=>el(id).add(new Option(name,i)));
+ el(id).onchange=draw;
+}
+el("period").value=names.length-1;
+function draw(){
+ const s=+el("site").value,m=+el("period").value;
+ const series=d.panels[s].slice(0,m+1), p=series[m], prev=series[m-1];
+ const rated=sum(series.map(a=>sum(a.stars)));
+ const overall=rated?sum(series.map(a=>a.avg*sum(a.stars)))/rated:null;
+ const total=sum(series.map(a=>a.n)), max=Math.max(1,...series.map(a=>a.n));
+ const vs=m?" vs "+short(m-1):" · First month";
+ const bars=series.map((a,i)=>`<div class="bar ${i===m?"active":""}" title="${names[i]} · ${fmt(a.avg)} stars">${a.n}<i style="height:${82*a.n/max}px"></i>${short(i)}</div>`).join("");
+ const distribution=p.stars.map((n,i)=>{
+  const pct=100*n/(sum(p.stars)||1);
+  return `<div class="dist"><b>${i+1} ★</b><div class="track"><div class="fill" style="width:${pct}%"></div></div><b>${n}</b>${Math.round(pct)}%</div>`;
+ }).reverse().join("");
+ const locations=d.sites.slice(1).map((name,i)=>{
+  const list=d.panels[i+1], a=list[m], b=list[m-1];
+  return `<tr class="${s===i+1?"activeRow":""}"><td>${esc(name)}</td><td>${a.n}</td><td>${fmt(a.avg)}</td><td class="${a.avg<b?.avg?"bad":"good"}">${change(a.avg,b?.avg,2)}</td></tr>`;
+ }).join("");
+ const signals=p.signals.filter(a=>a.count).slice(0,2).map(a=>{
+  const counts=d.panels.slice(1).map(list=>list[m].signals.find(x=>x.topic===a.topic).count);
+  const high=Math.max(...counts);
+  const focus=s?d.sites[s]:d.sites.slice(1).filter((_,i)=>counts[i]===high).join(" / ");
+  return `<section class="action"><small>${a.status} · Suggested trial</small><h3>${esc(a.topic)}</h3>
+  <div class="sub"><b>${a.count} of ${p.n}</b> reviews flagged${prev?" · "+a.prior+" of "+prev.n+" in "+short(m-1):""} · ${esc(focus)} (${s?a.count:high}${!s&&counts.filter(x=>x===high).length>1?" each":""})</div><p>${esc(a.action)}</p></section>`;
+ }).join("");
+ const topics=p.signals.map(a=>`<tr><td>${esc(a.topic)}</td><td>${a.mentions}</td><td>${a.count}</td><td>${a.status==="Monitor"?"—":a.status}</td></tr>`).join("");
+ const people=p.thanks.map(a=>`<div class="person"><b>${esc(a.name)} · ${a.count}</b>${esc(a.site)}</div>`).join("");
+ el("report").innerHTML=`
+ <div class="grid top">
+ <section class="hero"><small>Monthly rating</small><div class="big">${fmt(p.avg)} <span class="lime">★</span></div>
+ <div class="delta">${change(p.avg,prev?.avg,2)}${vs}</div><hr><div class="sub">Since ${names[0]}</div><b>${fmt(overall)} / 5 · ${total.toLocaleString("en-US")} reviews</b></section>
+ <section><h2>Review volume</h2><span class="vol">${p.n}</span> <span class="delta muted">${change(p.n,prev?.n)}${vs}</span><div class="bars">${bars}</div></section>
+ <section><h2>Rating distribution</h2>${distribution}</section></div>
+ <div class="grid actions">${signals||"<section>No matched complaints this month.</section>"}</div>
+ <div class="grid bottom"><section><h2>Location comparison</h2><table><tr><th>Location</th><th>Reviews</th><th>Stars</th><th>Δ stars</th></tr>${locations}</table><p class="sub note">All locations · Change from prior month</p></section>
+ <section><h2>Feedback by topic</h2><table><tr><th>Topic</th><th>Mentions</th><th>Issues</th><th>Signal</th></tr>${topics}</table></section>
+ <section><h2>Customer thanks</h2><p class="sub">Explicit praise · 3+ reviews per person</p><div class="people">${people}</div><p class="sub note">${people?"Confirm context before recognition.":"No names met the threshold."}</p></section></div>`;
+}
+draw();
+</script></html>

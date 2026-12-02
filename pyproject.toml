@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "review-intelligence"
-version = "0.3.0"
+version = "0.4.0"
 requires-python = ">=3.11"
 dependencies = ["pydantic>=2.10,<3", "lxml>=6.1,<7", "tzdata>=2024.1"]
 
@@ -15,6 +15,10 @@ gbp = ["google-auth-oauthlib>=1.2,<2"]
 review-intel = "reviews.cli:main"
 review-open = "reviews.libreviews:main"
 review-gbp = "reviews.gbp:main"
+review-demo = "reviews.demo:main"
 
 [tool.setuptools]
 packages = ["reviews"]
+
+[tool.setuptools.package-data]
+reviews = ["dashboard.html"]
