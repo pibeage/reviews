@@ -1,5 +1,7 @@
 # BlackToe Running · Google review acquisition pilot
 
+**Historical scope.** [Personal research](PERSONAL_RESEARCH.md) supersedes the priorities below. Merchant and commercial development is paused.
+
 Synthetic analytics and reports are authorized in parallel. See [current acquisition review](ACQUISITION_REVIEW.md) before any real pilot.
 Decision as of 2026-12-02. Start with **Midtown**, then King West, through an authorized Google Business Profile (GBP) session. Both require the same permissions. Midtown has the clearest address-matched Google source attribution on Birdeye. King West may have more volume. Neither is authorized yet. Use whichever BlackToe approves first.
 

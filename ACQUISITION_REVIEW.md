@@ -1,5 +1,7 @@
 # Independent acquisition check · 2026-12-02
 
+**Historical scope.** [Personal research](PERSONAL_RESEARCH.md) supersedes the priorities below. Merchant and commercial development is paused.
+
 ## Decision
 
 The fastest free test of representative BlackToe data is a **supervised, local review of one store's Business Profile Takeout archive** if the merchant agrees and the use is cleared. No Cloud project or developer credentials for that test. Start with Midtown. Keep the authorized GBP API as the repeatable option and a fallback for incomplete exports. Neither has been validated live. No demonstrated owner-independent route meets the pilot criteria yet. The research does not establish impossibility.

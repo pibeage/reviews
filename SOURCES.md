@@ -1,5 +1,7 @@
 # Source decision · 2026-12-02
 
+**Historical scope.** [Personal research](PERSONAL_RESEARCH.md) supersedes the priorities below. Merchant and commercial development is paused.
+
 Read [BLACKTOE_PILOT.md](BLACKTOE_PILOT.md) for the current Google pilot. It supersedes earlier acquisition priorities. The interactive GBP adapter uses existing record models in memory and never enters the first-party storage pipeline. No outreach, spending or account changes without explicit approval.
 This is a product eligibility assessment. Confirm current regional terms and the actual agreement before launch.
 

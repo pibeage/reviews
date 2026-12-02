@@ -1,3 +1,7 @@
+# Personal research · 2026-12-02
+
+Added a standalone local research page, real aggregate example and browser rule checks. Preserved Python release 0.4.0.
+
 # 0.4.0 · 2026-12-02
 
 Added reproducible synthetic analytics, interactive print-ready HTML and an isolated Takeout diagnostic. Audited acquisition evidence and external prototype.

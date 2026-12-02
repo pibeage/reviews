@@ -1,5 +1,7 @@
 # Can we sell restaurant review reports without owner onboarding?
 
+**Historical scope.** [Personal research](PERSONAL_RESEARCH.md) supersedes the priorities below. Merchant and commercial development is paused.
+
 Historical research only. [BlackToe pilot](BLACKTOE_PILOT.md) supersedes the restaurant strategy and decision gate.
 Decision record · 2026-12-02 · Phase 1 only
 
