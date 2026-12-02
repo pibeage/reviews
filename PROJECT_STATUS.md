@@ -1,15 +1,15 @@
-# Phase 1 · BlackToe pilot · 2026-12-02
+# Current milestone · 2026-12-02
 
-## Completed
+## Delivered
 
-General-purpose, multi-location business intelligence is the product direction. Added interactive Google Business Profile discovery and read-only, in-memory review normalization for Midtown and King West. See [BLACKTOE_PILOT.md](BLACKTOE_PILOT.md) for all four stores, secondary counts, permissions and the live validation protocol. First-party and open-license collectors preserved.
+Synthetic analytics and interactive one-page HTML for 1,500 fictional reviews, four locations and 12 complete months. See [README](README.md) for reproduction. Existing collectors and controls preserved. Reviewed both independent artifacts without integrating external code. Added a local Takeout diagnostic for the reported multi-file format.
 
-All 17 tests passed locally on Linux and in [Windows and Ubuntu CI](https://github.com/pibeage/reviews/actions/runs/46967723933) without skips. Google responses and sign-in are simulated. No real BlackToe reviews collected. Historical coverage and previous-month count are unknown.
+All 21 tests passed locally and in [Windows and Ubuntu CI](https://github.com/pibeage/reviews/actions/runs/46973703190) without skips. Installed CLI smoke checks passed. Chromium verified all 60 selections at desktop and mobile widths, with no page errors or horizontal overflow. Default November print rendered on one landscape page.
 
-## Current work and blockers
+## Current work and limitations
 
-Validate Midtown first, or King West if approved first. Merchant authorization, verified location, approved Google project, local Desktop OAuth setup and confirmation of permitted transient reporting remain outstanding. No paid service, outreach or business account changes. No archive, export or analytics for Google content.
+Real acquisition remains open. [Acquisition review](ACQUISITION_REVIEW.md) supersedes earlier source priorities. No BlackToe reviews acquired. Three Mangrove searches returned no matches. Gemini's live counts and Place IDs remain unverified. No actual merchant archive, authorization or commercial reuse clearance. Google sign-in, review pagination and Takeout diagnostic tested with fixtures only. Synthetic rules and suggested actions have no measured real-world accuracy.
 
-## Next decisions
+## Decisions and next steps
 
-Decide whether to request a supervised pilot. After authorization reconcile counts and publication dates against the managed profile. Confirm downstream reporting rights before expanding scope. Tripadvisor is deprioritized and lib.reviews development discontinued. Earlier restaurant research is historical. No later phase started.
+Consider a supervised Midtown Takeout coverage check after permission and rights review. Fall back to the [approved GBP route](BLACKTOE_PILOT.md) for incomplete archives or repeated reads. Validate classifications on an independently labeled, permitted sample before any real report. No outreach, spending, account changes, hosting or unrestricted Google persistence.

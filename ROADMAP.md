@@ -1,5 +1,6 @@
 # Roadmap
 
+Synthetic analytics and reports are authorized in parallel. See [current acquisition review](ACQUISITION_REVIEW.md) before any real pilot.
 Read [BLACKTOE_PILOT.md](BLACKTOE_PILOT.md) for the current Google pilot. It supersedes earlier acquisition priorities. The interactive GBP adapter uses existing record models in memory and never enters the first-party storage pipeline. No outreach, spending or account changes without explicit approval.
 1. Collection (current). Validate an authorized multi-location retail pilot, reconciliation, edits, retention and both operating systems before expanding scope.
 2. Database. Design migrations, history and deletion from pilot needs.

@@ -1,5 +1,6 @@
 # BlackToe Running · Google review acquisition pilot
 
+Synthetic analytics and reports are authorized in parallel. See [current acquisition review](ACQUISITION_REVIEW.md) before any real pilot.
 Decision as of 2026-12-02. Start with **Midtown**, then King West, through an authorized Google Business Profile (GBP) session. Both require the same permissions. Midtown has the clearest address-matched Google source attribution on Birdeye. King West may have more volume. Neither is authorized yet. Use whichever BlackToe approves first.
 
 **Live pilot blocked.** No BlackToe review records were retrieved by the adapter. Counts within the requested periods, missing records, location verification and latest Google publication dates are unknown for every store. Zero collected does not mean zero published. No purchases, outreach, consent grants or account changes took place.
@@ -58,6 +59,6 @@ The pilot stops on duplicate IDs, missing dates, changing totals, count mismatch
 
 ## Product gate
 
-No analytics implementation yet. After coverage and rights validation, keep location, period, volume, rating, trends, sentiment, recurring issues and recommendations generic. Configure fitting, service, stock, wait times, delivery and community events as retail topics. Separate ecommerce from store attribution. Require privacy review, minimum evidence and human confirmation for employee recognition. Avoid employee rankings and automated personnel decisions.
+Real-data analytics remains on hold. After coverage and rights validation, keep location, period, volume, rating, trends, sentiment, recurring issues and recommendations generic. Configure fitting, service, stock, wait times, delivery and community events as retail topics. Separate ecommerce from store attribution. Require privacy review, minimum evidence and human confirmation for employee recognition. Avoid employee rankings and automated personnel decisions.
 
 **First decision for the project owner:** whether to seek a one-store read-only pilot from BlackToe. Ask only whether a current Midtown manager can participate and whether an approved project exists. No credentials needed for this decision.

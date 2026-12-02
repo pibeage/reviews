@@ -20,3 +20,11 @@ Incremental writes accept snapshots or changed records. Downloads have no cursor
 ## Adding an adapter
 
 First document permission, allowed uses, retention, quotas and deletion rules. Reject sources incompatible with persistent storage. Map only allowed fields, validate identity and completeness, add CLI selection and synthetic transport tests. Never advance a future cursor before a successful commit.
+
+## Synthetic demo boundary
+
+demo.py owns the seeded generator, retail phrases, suggested trials and fictional roster. The generator is the canonical dataset definition. review-demo writes 1,500 labeled records and one offline HTML report into a new directory. No input path for customer data. analytics.py accepts site keys, normalized Review objects, configured topics, a roster and timezone without knowing the industry or source. Reject undated and duplicate site/review IDs. Combine sources only after upstream reconciliation. Missing ratings count toward volume but not star averages. Fractional ratings are unsupported.
+
+The dashboard embeds aggregates only. It weights averages by rated count, compares consecutive months and displays history through the selected month. See the dashboard's methodology for decision thresholds. Topic matches overlap. Unmatched feedback is unclassified. Rules use phrases shared with the generator, so the demo measures computational correctness only. Negation, sarcasm, multilingual text and ambiguous names require separate validation. No employee rankings. No claims of causal inference, statistical significance or real-world classification accuracy.
+
+check_takeout.py is a separate, supervised, local schema diagnostic. It never feeds analytics or storage. See ACQUISITION_REVIEW.md.

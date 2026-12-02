@@ -1,3 +1,7 @@
+# 0.4.0 · 2026-12-02
+
+Added reproducible synthetic analytics, interactive print-ready HTML and an isolated Takeout diagnostic. Audited acquisition evidence and external prototype.
+
 # 0.3.0 · 2026-12-02
 
 Added an optional Google Business Profile pilot, Toronto calendar coverage checks and five offline tests. Shifted acquisition priority to multi-location retail.

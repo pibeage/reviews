@@ -1,5 +1,10 @@
 # Review Intelligence
 
+## Interactive synthetic demo
+
+After installation run `review-demo demo-output` with a new directory. Open dashboard.html in a browser with JavaScript enabled. Switch location and month or print the current view in landscape. The accompanying synthetic-reviews.json contains all 1,500 fictional inputs. No network, external AI, credentials or customer data. See [acquisition review](ACQUISITION_REVIEW.md) for the separate real-data pilot.
+
+## Collection
 Current priority is the [authorized BlackToe Google pilot](BLACKTOE_PILOT.md). Install the gbp extra to include the OAuth configuration test. Live access is unverified.
 See [real online collection](DATA_ACQUISITION.md#real-validation-and-reproduction) for the separate review-open command. The instructions below cover review-intel.
 Phase 1 collects business-owned feedback from a trusted JSON file or HTTPS endpoint. No Google scraping, paid service, browser, API keys or environment file. The included café and reviews are fictional. See [source restrictions](SOURCES.md) before importing real data.
