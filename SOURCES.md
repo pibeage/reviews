@@ -1,13 +1,13 @@
 # Source decision · 2026-12-02
 
-Read [DATA_ACQUISITION.md](DATA_ACQUISITION.md) for the current acquisition gate and separate open-license adapter. First-party storage rules apply only to review-intel.
+Read [BLACKTOE_PILOT.md](BLACKTOE_PILOT.md) for the current Google pilot. It supersedes earlier acquisition priorities. The interactive GBP adapter uses existing record models in memory and never enters the first-party storage pipeline. No outreach, spending or account changes without explicit approval.
 This is a product eligibility assessment. Confirm current regional terms and the actual agreement before launch.
 
 | Route | Technical capability | Commercial decision |
 | --- | --- | --- |
 | Google Maps consumer site | A browser can render visible reviews. Dynamic loading, localized dates and unstable selectors complicate completeness. No live extraction attempted. | [Maps additional terms](https://www.google.com/help/terms_maps/) restrict copying and bulk downloads or feeds. Public visibility provides no demonstrated right to build this commercial archive. Disabled. |
 | Places API (New) | [Place reviews](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places) returns at most five by relevance, insufficient for history or incremental coverage. | [Maps Platform terms](https://cloud.google.com/maps-platform/terms) restrict extraction, caching and reuse. No archive or reporting rights established. Disabled. |
-| Business Profile API | [Approved project](https://developers.google.com/my-business/content/prereqs), OAuth and a verified managed location. [List reviews](https://developers.google.com/my-business/reference/rest/v4/accounts.locations.reviews/list) supports pages up to 50 and update-time ordering. No arbitrary competitor access. | [Content storage policy](https://developers.google.com/my-business/content/policies) limits the performance caching exception to small amounts, secure storage for up to 30 calendar days and no manipulation or aggregation of that stored content. Owner consent alone does not establish rights for this persistent analytics workflow. Seek written clearance or evaluate a separate compliant design. Disabled. |
+| Business Profile API | [Approved project](https://developers.google.com/my-business/content/prereqs), OAuth and a verified managed location. [List reviews](https://developers.google.com/my-business/reference/rest/v4/accounts.locations.reviews/list) supports pages up to 50 and update-time ordering. No arbitrary competitor access. | [Content storage policy](https://developers.google.com/my-business/content/policies) limits the performance caching exception to small amounts, secure storage for up to 30 calendar days and no manipulation or aggregation of that stored content. Owner consent alone does not establish rights for this persistent analytics workflow. Seek written clearance or evaluate a separate compliant design. Archival use disabled. Interactive pilot conditional on approval. |
 
 ## First-party pilot gate
 

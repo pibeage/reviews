@@ -1,15 +1,15 @@
-# Phase 1 · 2026-12-02
+# Phase 1 · BlackToe pilot · 2026-12-02
 
 ## Completed
 
-Existing first-party collection, SQLite updates and CSV/JSON exports preserved. Added a separate lib.reviews adapter with license-preserving JSON output. Real Linux validation retrieved one of one listed reviews for Pazzi without merchant involvement. Pit’sa failed during the CLI attempt. See [DATA_ACQUISITION.md](DATA_ACQUISITION.md) for source conditions, exact coverage, six competitors, costs and reproduction.
+General-purpose, multi-location business intelligence is the product direction. Added interactive Google Business Profile discovery and read-only, in-memory review normalization for Midtown and King West. See [BLACKTOE_PILOT.md](BLACKTOE_PILOT.md) for all four stores, secondary counts, permissions and the live validation protocol. First-party and open-license collectors preserved.
 
-All 12 tests passed locally on Linux Python 3.12 and in [Windows and Ubuntu CI](https://github.com/pibeage/reviews/actions/runs/46965930265) on Python 3.11 without skips. CI uses synthetic data only.
+All 17 tests passed locally on Linux and in [Windows and Ubuntu CI](https://github.com/pibeage/reviews/actions/runs/46967723933) without skips. Google responses and sign-in are simulated. No real BlackToe reviews collected. Historical coverage and previous-month count are unknown.
 
-## Current priority and limitations
+## Current work and blockers
 
-Commercial acquisition remains unvalidated. The successful listing had only one older review. Open collection is single-page, excerpt-only, with mandatory attribution and no automatic retention enforcement. Google collection remains disabled. No licensed supplier agreement, credentials, representative sample or merchant authorization obtained. No later phase started.
+Validate Midtown first, or King West if approved first. Merchant authorization, verified location, approved Google project, local Desktop OAuth setup and confirmation of permitted transient reporting remain outstanding. No paid service, outreach or business account changes. No archive, export or analytics for Google content.
 
 ## Next decisions
 
-Obtain Tripadvisor Terra rights, review window and price for a restaurant pilot. Test coverage and repeatability before committing spend. If owner-free access is insufficient, assess a signed-in Google Business Profile reporting pilot. Keep database expansion, AI, reports and platform work on hold.
+Decide whether to request a supervised pilot. After authorization reconcile counts and publication dates against the managed profile. Confirm downstream reporting rights before expanding scope. Tripadvisor is deprioritized and lib.reviews development discontinued. Earlier restaurant research is historical. No later phase started.

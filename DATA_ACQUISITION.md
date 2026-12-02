@@ -1,5 +1,6 @@
 # Can we sell restaurant review reports without owner onboarding?
 
+Historical research only. [BlackToe pilot](BLACKTOE_PILOT.md) supersedes the restaurant strategy and decision gate.
 Decision record · 2026-12-02 · Phase 1 only
 
 **A real identifier-to-review export works. A reliable supply of recent restaurant reviews at commercial scale remains unproven.** Start with a direct Tripadvisor Terra licensing inquiry. Keep ownership of the adapter and buy rights from the publisher only if the numbers work. If Google coverage matters more than avoiding onboarding, evaluate an owner-connected, on-demand Business Profile tool separately. Do not build a general Maps scraper or promise competitor coverage.

@@ -1,3 +1,7 @@
+# 0.3.0 · 2026-12-02
+
+Added an optional Google Business Profile pilot, Toronto calendar coverage checks and five offline tests. Shifted acquisition priority to multi-location retail.
+
 # 0.2.0 · 2026-12-02
 
 Added live lib.reviews collection, attribution-preserving JSON and three regression tests. Documented licensing and commercial coverage gaps.

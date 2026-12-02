@@ -1,5 +1,6 @@
 # Review Intelligence
 
+Current priority is the [authorized BlackToe Google pilot](BLACKTOE_PILOT.md). Install the gbp extra to include the OAuth configuration test. Live access is unverified.
 See [real online collection](DATA_ACQUISITION.md#real-validation-and-reproduction) for the separate review-open command. The instructions below cover review-intel.
 Phase 1 collects business-owned feedback from a trusted JSON file or HTTPS endpoint. No Google scraping, paid service, browser, API keys or environment file. The included café and reviews are fictional. See [source restrictions](SOURCES.md) before importing real data.
 
