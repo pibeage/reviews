@@ -16,6 +16,8 @@ def identity(origin, source, business_id):
 
 def collect(adapter: Source, db, origin, source, business_id):
     batch = adapter.fetch()
+    if batch.origin not in ("synthetic", "first-party"):
+        raise ValueError("source requires a license-preserving export")
     key = identity(origin, source, business_id)
     if key != identity(batch.origin, batch.source, batch.business.business_id):
         raise ValueError("feed identity mismatch")

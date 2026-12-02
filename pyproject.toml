@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "review-intelligence"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.11"
-dependencies = ["pydantic>=2.10,<3"]
+dependencies = ["pydantic>=2.10,<3", "lxml>=6.1,<7"]
 
 [project.scripts]
 review-intel = "reviews.cli:main"
+review-open = "reviews.libreviews:main"
 
 [tool.setuptools]
 packages = ["reviews"]
