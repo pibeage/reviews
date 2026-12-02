@@ -2,17 +2,14 @@
 
 ## Completed
 
-Installable local collector, two input adapters, normalized records, scoped deduplication, transactional incremental updates, publication filters and CSV/JSON exports. Linux Python 3.12.16 with Pydantic 2.13.4 passed all nine unittest cases including loopback HTTPS. Installed using preinstalled build tools and dependencies offline. Installed CLI verified two inserts, two unchanged on repeat, two JSON reviews and one filtered CSV row. All data was synthetic.
+Existing first-party collection, SQLite updates and CSV/JSON exports preserved. Added a separate lib.reviews adapter with license-preserving JSON output. Real Linux validation retrieved one of one listed reviews for Pazzi without merchant involvement. Pit’sa failed during the CLI attempt. See [DATA_ACQUISITION.md](DATA_ACQUISITION.md) for source conditions, exact coverage, six competitors, costs and reproduction.
 
-[GitHub Actions](https://github.com/pibeage/reviews/actions/runs/46963046049) confirmed installation, nine tests with no skips and CLI smoke checks on Windows and Ubuntu using Python 3.11.
+All 12 tests passed locally on Linux Python 3.12 and in [Windows and Ubuntu CI](https://github.com/pibeage/reviews/actions/runs/46965930265) on Python 3.11 without skips. CI uses synthetic data only.
 
+## Current priority and limitations
 
-## Current work and limitations
+Commercial acquisition remains unvalidated. The successful listing had only one older review. Open collection is single-page, excerpt-only, with mandatory attribution and no automatic retention enforcement. Google collection remains disabled. No licensed supplier agreement, credentials, representative sample or merchant authorization obtained. No later phase started.
 
-Pilot validation remains open. No live business data or third-party platform tested. Google is blocked for the intended use per SOURCES.md. No feed authentication, pagination, deletion sync, free-text redaction or automated retention.
+## Next decisions
 
-## Decisions and next steps
-
-1. Select a restaurant with direct feedback and documented rights. Agree on stable IDs, rating scale, update semantics, deletion and retention. Use a local file if private.
-2. Reconcile two permitted snapshots against the owner's counts, edits and date boundaries. Check exported data and exercise deletion before expanding scope.
-3. Decide whether the pilot needs an authenticated adapter or cursor. Keep later phases on hold.
+Obtain Tripadvisor Terra rights, review window and price for a restaurant pilot. Test coverage and repeatability before committing spend. If owner-free access is insufficient, assess a signed-in Google Business Profile reporting pilot. Keep database expansion, AI, reports and platform work on hold.

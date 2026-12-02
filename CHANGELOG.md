@@ -1,3 +1,7 @@
+# 0.2.0 · 2026-12-02
+
+Added live lib.reviews collection, attribution-preserving JSON and three regression tests. Documented licensing and commercial coverage gaps.
+
 # 0.1.0 · 2026-12-02
 
 Initial local collection CLI, first-party JSON and HTTPS adapters, validated records, SQLite incremental updates, filtered exports, synthetic integration tests and Windows/Linux workflow. Google access remains disabled.

@@ -1,5 +1,6 @@
 # Source decision · 2026-12-02
 
+Read [DATA_ACQUISITION.md](DATA_ACQUISITION.md) for the current acquisition gate and separate open-license adapter. First-party storage rules apply only to review-intel.
 This is a product eligibility assessment. Confirm current regional terms and the actual agreement before launch.
 
 | Route | Technical capability | Commercial decision |

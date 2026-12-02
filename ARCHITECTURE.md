@@ -1,5 +1,6 @@
 # Phase 1 decisions
 
+Read [DATA_ACQUISITION.md](DATA_ACQUISITION.md) for the current acquisition gate and separate open-license adapter. First-party storage rules apply only to review-intel.
 Python supplies portable TLS, SQLite, CSV and unittest without extra services. Pydantic 2 enforces an allowlist and strict types. The suite also works with unittest discovery without installing pytest. Playwright adds browser binaries, DOM maintenance and runtime overhead. Consider it only for an explicitly permitted interactive source without a structured feed.
 
 ## Contract
