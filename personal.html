@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Review Intelligence · Personal research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3ef;color:#163c36;font:15px/1.5 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:24px}
+header,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.line{justify-content:space-between}
+header{border-bottom:1px solid #cad9d0;padding-bottom:15px}header b{font-size:19px;letter-spacing:-.6px}small,.tag{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.tag{background:#def0db;padding:6px 12px;border-radius:18px}h1,h2,h3,p{margin:0}h1{font-size:31px;letter-spacing:-1px;margin:18px 0 4px}h2{font-size:19px;letter-spacing:-.5px;margin-bottom:8px}h3{font-size:15px}
+section{background:white;border:1px solid #d8e4db;border-radius:16px;padding:20px;margin-top:14px;overflow-wrap:anywhere}
+input,textarea,select,button{font:inherit;border:1px solid #b5c8bd;border-radius:8px;padding:10px;color:#173f37;background:white}
+input,textarea{width:100%}button{cursor:pointer;font-weight:650}button:hover{background:#e1eee6}.primary{background:#105445;color:white}.primary:hover{background:#0a4136}
+label{display:block;font-size:13px;font-weight:650;margin:8px 0}.grow{flex:1 1 240px}.hint,footer{color:#526960;font-size:13px;margin:6px 0}a{color:#175d83}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;background:#113f37;color:white}
+.stats b{display:block;color:#daf78e;font-size:30px}.stats p{font-size:13px}.bar{height:8px;background:#eaf0eb;border-radius:6px;margin:4px 0 12px;overflow:hidden}.fill{background:#6559c6;height:100%}
+.warning{background:#fff5dd;padding:12px;border-radius:10px;color:#67451e;margin-top:14px}.check{background:#e9ebff}.check p+p{margin-top:10px}
+#entries{max-height:300px;overflow:auto}.entry{padding:9px 0;border-bottom:1px solid #ddd}.entry button,.entry select{font-size:13px;padding:5px}
+summary{cursor:pointer;font-weight:650}footer{margin-top:20px}#error{color:#a33326;font-weight:bold}textarea{min-height:130px}button:disabled{opacity:.5}
+@media(max-width:640px){main{padding:14px}.grid{grid-template-columns:1fr;gap:0}.stats{gap:8px;padding:14px}.stats b{font-size:22px}h1{font-size:25px}}
+@media print{#setup,#editor,button,footer{display:none}body{background:white;print-color-adjust:exact}main{padding:0}section{break-inside:avoid}}
+</style>
+<main>
+<header><b>◈ Review Intelligence</b><span class="tag">Personal · Local session</span></header>
+<div id="setup">
+<h1>Before you visit</h1><p>Find a business, check the address and analyze a small sample of feedback.</p>
+<section><h2>1 · Find the right location</h2>
+<label for="query">Business and city, or a Google Maps link</label>
+<div class="row"><input class="grow" id="query" placeholder="Business, street, city" autocomplete="off"><button id="maps">Open Maps ↗</button></div>
+<p class="hint">Maps opens separately. Choose the correct branch and read its reviews. This page cannot read the other tab.</p>
+<div class="grid"><label>Confirmed business name<input id="brand" maxlength="120"></label><label>Street address and city<input id="address" maxlength="200"></label></div>
+<div class="grid"><label>Review source<input id="source" value="Google Maps" maxlength="100"></label><label>Sample selection<input id="selection" placeholder="e.g. first 10 newest, read today" maxlength="160"></label></div>
+<div class="grid"><label>Listing rating / 5 (optional)<input id="rating" type="number" min="1" max="5" step="any"></label>
+<label>Listing review count (optional)<input id="total" type="number" min="1" step="1" max="1000000000"></label></div>
+<div class="row"><button class="primary" id="confirm">Confirm location</button><button id="example">View real Midtown example</button></div></section></div>
+<p id="error" role="alert"></p>
+<div id="workspace" hidden>
+<div class="line"><h1 id="name"></h1><button id="reset">New research</button></div>
+<p id="where"></p><p id="provenance" class="hint"></p>
+<section id="editor"><h2>2 · Add review observations</h2>
+<p>One review per line. Use your own notes or text you’re allowed to process. Leave out names and profile details.</p>
+<label for="notes">Optional stars followed by | and your note. Use +, − or ~ before the note for positive, negative or mixed feedback.</label>
+<textarea id="notes" autocomplete="off" spellcheck="false" maxlength="50000" placeholder="5 | + Helpful service and good selection&#10;~ Good quality but a long wait&#10;3 |"></textarea>
+<div class="row"><button class="primary" id="add">Analyze notes</button><span class="hint">Up to 50 reviews. Check for repeats before adding.</span></div>
+<details id="audit"><summary>Review classifications and remove entries</summary><div id="entries"></div></details>
+</section>
+<div id="result" hidden>
+<section class="stats"><div><small>Analyzed</small><b id="n"></b><p id="share"></p></div>
+<div><small>Sample rating</small><b id="avg"></b><p id="rated"></p></div>
+<div><small>Listing rating</small><b id="listed"></b><p id="count"></p></div></section>
+<p class="warning" id="warning"></p>
+<div class="grid"><section><h2>What comes up</h2><div id="topics"></div><p class="hint" id="unmatched"></p></section>
+<section><h2>Overall tone</h2><div id="tone"></div><p class="hint">Tone applies to the whole note. Mixed feedback can include praise and concerns.</p></section></div>
+<section class="check"><h2>Before you decide</h2><div id="questions"></div></section>
+</div></div>
+<footer>Nothing is uploaded by the analysis page. Maps receives your search when you open it. Reloading discards the session. English keyword rules can miss negation and other languages. No employee or reviewer profiles.</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const put=(id,v)=>el(id).textContent=v;
+const value=id=>el(id).value.trim();
+const tones=["Positive","Mixed","Negative","Unclear"];
+const rules=[
+ ["Service",/service|staff|helpful|friendly|rude|ignored|polite/,"Will someone be available to help when you visit?"],
+ ["Advice",/advice|guidance|explained|knowledge|recommendation|expertise/,"Can they explain the options for your particular needs?"],
+ ["Selection",/selection|stock|availability|sold out|options|variety/,"Is the specific item or option you want available today?"],
+ ["Wait times",/wait|queue|slow|delay/,"When is the quietest time to visit?"],
+ ["Price",/price|cost|value|expensive|cheap|\bfees?\b/,"What is the full price including any extra fees?"],
+ ["Quality",/quality|broken|durable|defect|taste|fresh/,"Can you inspect or try it before committing?"],
+ ["Fit",/\bfit(?:ting)?\b|sizing|comfort/,"Can you try different sizes and return an unsuitable one?"],
+ ["Delivery",/delivery|shipping|arrived|tracking/,"What delivery date and tracking are offered?"],
+ ["Returns",/refund|exchange|return policy/,"What are the refund and exchange conditions?"],
+ ["Access",/parking|accessible|wheelchair|entrance/,"Does the location meet your access needs?"]
+];
+let rows=[], meta;
+function mapsURL(input){
+ if(!input)throw Error("Enter a name and city or Maps link.");
+ if(!/^https?:\/\//i.test(input)){
+  if(/^[a-z]+:|^\/\//i.test(input))throw Error("Use an HTTPS Maps link.");
+  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(input);
+ }
+ const u=new URL(input), h=u.hostname;
+ if(u.protocol!=="https:"||u.port||u.username||u.password||
+   !(h==="maps.app.goo.gl"||h==="maps.google.com"||
+    (["google.com","www.google.com","google.ca","www.google.ca","goo.gl"].includes(h)&&/^\/maps(\/|$)/.test(u.pathname))))
+  throw Error("Use a standard Google Maps share link or search by business and city.");
+ return u.href;
+}
+function parse(line){
+ const parts=line.split("|");
+ let stars=null;
+ if(parts.length>1){
+  const score=parts.shift().trim();
+  if(score&&!/^[1-5]$/.test(score))throw Error("Use 1–5 before | or omit the rating.");
+  stars=score?Number(score):null;
+ }
+ let note=parts.join("|").trim();
+ const marked=/^[+~−-](?:\s|$)/.test(note)?note[0]:"";
+ if(marked)note=note.slice(1).trim();
+ if(!note&&!stars)throw Error("Each line needs a note or star rating.");
+ const text=note.toLowerCase();
+ const negative=/\b(bad|poor|rude|ignored|slow|broken|expensive|long wait|sold out|unhelpful|disappointing)\b/.test(text);
+ const positive=/\b(good|great|friendly|helpful|excellent|honest|patient|polite|loved|knowledgeable)\b/.test(text);
+ const tone=marked?({"+":0,"~":1,"-":2,"−":2})[marked]:
+  /\b(not|never|no|hardly)\b|n['’]t\b/.test(text)?3:negative&&positive?1:positive?0:negative?2:3;
+ return {stars,note,tone,topics:rules.flatMap((r,i)=>r[1].test(text)?[i]:[])};
+}
+function summarize(items){
+ const counts=rules.map(()=>0), tone=[0,0,0,0];
+ let sum=0,rated=0,unmatched=0;
+ for(const row of items){
+  if(row.stars){sum+=row.stars;rated++}
+  tone[row.tone]++;
+  if(!row.topics.length)unmatched++;
+  for(const i of row.topics)counts[i]++;
+ }
+ return {n:items.length,rated,sum,counts,tone,unmatched};
+}
+function node(parent,tag,text="",cls=""){
+ const n=document.createElement(tag);n.textContent=text;n.className=cls;parent.append(n);return n;
+}
+function start(m){
+ meta=m;el("setup").hidden=true;el("workspace").hidden=false;el("editor").hidden=!!m.example;
+ put("name",m.brand);put("where",m.address);put("provenance",m.source+" · "+m.selection);
+ if(m.example){
+  const a=node(el("provenance"),"a","  View public source ↗");
+  a.href="https://reviews.birdeye.com/blacktoe-running-171565435001613";a.target="_blank";a.rel="noreferrer";
+ }
+}
+function render(a){
+ el("result").hidden=!a.n;
+ if(!a.n)return;
+ put("n",a.n);put("share",meta.total?(100*a.n/meta.total).toFixed(1)+"% of listing count":"Coverage unknown");
+ put("avg",a.rated?(a.sum/a.rated).toFixed(2):"—");put("rated",a.rated+" individual ratings");
+ put("listed",meta.rating||"—");put("count",meta.total?meta.total+" listed reviews":"Listing count unknown");
+ put("warning",meta.example?"Five public comments from a cached page. Exact dates and individual stars were unavailable. This sample cannot establish current conditions.":"Selected sample only. Verify distinct entries, source dates and critical reviews before relying on patterns.");
+ function bar(id,title,n,color){
+  const line=node(el(id),"div","","line");node(line,"span",title);node(line,"b",n+" / "+a.n);
+  const fill=node(node(el(id),"div","","bar"),"div","","fill");
+  fill.style.width=(100*n/a.n)+"%";if(color)fill.style.background=color;
+ }
+ for(const id of ["topics","tone","questions"])el(id).replaceChildren();
+ const ranked=a.counts.map((n,i)=>i).filter(i=>a.counts[i]).sort((i,j)=>a.counts[j]-a.counts[i]);
+ ranked.forEach(i=>bar("topics",rules[i][0],a.counts[i]));
+ put("unmatched",a.unmatched+" without a matched topic. A review may cover several topics.");
+ tones.forEach((t,i)=>bar("tone",t,a.tone[i],["#16765b","#b88021","#b54d39","#75847e"][i]));
+ if(meta.example)node(el("questions"),"p","Several comments describe guidance on choosing shoes. One describes advice to keep using an existing pair. Current stock and wait times remain unknown.");
+ for(const i of ranked.slice(0,2))node(el("questions"),"p",rules[i][0]+" · "+rules[i][2]);
+ if(!ranked.length)node(el("questions"),"p","No topic matched. Check recent comments or assign topics manually.");
+}
+function refresh(){
+ el("entries").replaceChildren();
+ rows.forEach((r,j)=>{
+  const box=node(el("entries"),"div","","entry");
+  node(box,"p",(j+1)+". "+(r.stars?r.stars+" ★ · ":"")+r.note);
+  const line=node(box,"div","","row"), sel=node(line,"select");
+  sel.setAttribute("aria-label","Review tone");
+  tones.forEach((t,i)=>sel.add(new Option(t,i)));sel.value=r.tone;
+  sel.onchange=()=>{r.tone=Number(sel.value);render(summarize(rows))};
+  node(line,"button","Remove").onclick=()=>{rows.splice(j,1);refresh()};
+  const details=node(box,"details"), summary=node(details,"summary");
+  const update=()=>summary.textContent=r.topics.map(i=>rules[i][0]).join(", ")||"Assign topics";
+  update();
+  rules.forEach(([title],i)=>{
+   const label=node(details,"label",title+" "), check=node(label,"input");
+   check.type="checkbox";check.style.width="auto";check.checked=r.topics.includes(i);
+   check.onchange=()=>{
+    r.topics=check.checked?[...r.topics,i]:r.topics.filter(k=>k!==i);
+    update();render(summarize(rows));
+   };
+  });
+ });
+ render(summarize(rows));
+}
+function click(id,fn){
+ el(id).onclick=()=>{put("error","");try{fn()}catch(e){put("error",e.message)}};
+}
+click("maps",()=>window.open(mapsURL(value("query")),"_blank","noopener,noreferrer"));
+click("confirm",()=>{
+ for(const id of ["brand","address","source","selection"])if(!value(id))throw Error("Confirm the name, address, source and sample selection.");
+ for(const id of ["rating","total"])if(!el(id).checkValidity())throw Error("Check listing rating and review count.");
+ start(Object.fromEntries(["brand","address","source","selection","rating","total"].map(id=>[id,value(id)])));
+});
+click("add",()=>{
+ const lines=value("notes").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!lines.length||rows.length+lines.length>Math.min(50,Number(meta.total)||50))
+  throw Error("Enter one review per line, up to 50 or the listing count, whichever is smaller.");
+ const newRows=lines.map(parse), keys=new Set();
+ for(const r of [...rows,...newRows]){
+  if(!r.note)continue;
+  const key=r.note.toLowerCase().replace(/\s+/g," ");
+  if(keys.has(key))throw Error("Repeated note. Check for duplicates or describe distinct observations more precisely.");
+  keys.add(key);
+ }
+ rows.push(...newRows);el("notes").value="";refresh();
+});
+click("example",()=>{
+ start({example:true,brand:"BlackToe Running · Midtown",address:"2488 Yonge Street, Toronto",
+  rating:"4.9",total:276,source:"Google via Birdeye",selection:"Five displayed comments · inspected Dec 2, 2026"});
+ // Aggregate of manually coded observations. No original content or identities.
+ render({n:5,rated:0,sum:0,counts:[5,4,1,0,0,0,0,0,0,0],tone:[5,0,0,0],unmatched:0});
+});
+function clear(){
+ rows=[];meta=null;
+ document.querySelectorAll("input,textarea").forEach(e=>e.value=e.defaultValue);
+ el("entries").replaceChildren();el("audit").open=false;
+ for(const id of ["name","where","provenance","n","avg","rated","listed","count","share","warning","unmatched","topics","tone","questions","error"])put(id,"");
+ el("setup").hidden=false;el("workspace").hidden=true;el("result").hidden=true;
+}
+click("reset",()=>{if(!rows.length&&!value("notes")||confirm("Discard this session?"))clear()});
+window.addEventListener("pagehide",clear);
+window.addEventListener("pageshow",clear);
+</script></html>
