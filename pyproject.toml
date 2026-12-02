@@ -4,13 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "review-intelligence"
-version = "0.2.0"
+version = "0.3.0"
 requires-python = ">=3.11"
-dependencies = ["pydantic>=2.10,<3", "lxml>=6.1,<7"]
+dependencies = ["pydantic>=2.10,<3", "lxml>=6.1,<7", "tzdata>=2024.1"]
+
+[project.optional-dependencies]
+gbp = ["google-auth-oauthlib>=1.2,<2"]
 
 [project.scripts]
 review-intel = "reviews.cli:main"
 review-open = "reviews.libreviews:main"
+review-gbp = "reviews.gbp:main"
 
 [tool.setuptools]
 packages = ["reviews"]
